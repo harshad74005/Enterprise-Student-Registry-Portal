@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f6f9; color: #333; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .container { background: #ffffff; width: 100%; max-width: 500px; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); position: relative; }
+        h2 { text-align: center; color: #1e3a8a; margin-bottom: 25px; font-weight: 600; font-size: 24px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+        h3 { color: #2563eb; margin: 20px 0 12px 0; font-size: 16px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 500; color: #4b5563; }
+        input[type="text"], input[type="email"], input[type="number"] { width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; transition: all 0.3s ease; background-color: #f8fafc; }
+        input:focus { border-color: #2563eb; outline: none; background-color: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+        .btn { display: inline-block; width: 100%; padding: 12px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s ease; text-align: center; text-decoration: none; }
+        .btn-primary { background-color: #2563eb; color: white; }
+        .btn-primary:hover { background-color: #1d4ed8; }
+        .btn-secondary { background-color: #10b981; color: white; margin-top: 10px; }
+        .btn-secondary:hover { background-color: #059669; }
+        .btn-danger { background-color: #ef4444; color: white; }
+        .btn-danger:hover { background-color: #dc2626; }
+        hr { border: 0; height: 1px; background: #e2e8f0; margin: 25px 0; }
+        
+        /* Dynamic Green Banner System */
+        .alert-banner { display: none; background-color: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 12px; border-radius: 6px; font-size: 14px; font-weight: 600; text-align: center; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="statusAlert" class="alert-banner"></div>
+
+    <h2>Student Registry Portal</h2>
+    
+    <form action="/StudentApp1/students" method="POST">
+        <h3>Add New Student</h3>
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Enter student's name" required>
+        </div>
+        <div class="form-group">
+            <label>Course / Stream</label>
+            <input type="text" name="course" placeholder="e.g., B.Sc. IT" required>
+        </div>
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="name@example.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Add Student Record</button>
+    </form>
+    
+    <hr>
+    
+    <a href="/StudentApp1/students" class="btn btn-secondary">View Live Dashboard</a>
+    
+    <hr>
+    
+    <form action="/StudentApp1/students" method="POST">
+        <h3>Delete Student Record</h3>
+        <input type="hidden" name="action" value="DELETE">
+        <div class="form-group">
+            <label>Enter Student ID</label>
+            <input type="number" name="id" placeholder="e.g., 1" required>
+        </div>
+        <button type="submit" class="btn btn-danger">Delete Student</button>
+    </form>
+</div>
+
+<script>
+   
+    const urlParams = new URLSearchParams(window.location.search);
+    const msg = urlParams.get('msg');
+    if (msg) {
+        const alertBox = document.getElementById('statusAlert');
+        alertBox.style.display = 'block';
+        if (msg === 'added') {
+            alertBox.innerText = "✓ Student Record Successfully Registered!";
+        } else if (msg === 'deleted') {
+            alertBox.innerText = "✓ Student Record Successfully Deleted From System!";
+            alertBox.style.backgroundColor = "#fef2f2";
+            alertBox.style.color = "#991b1b";
+            alertBox.style.borderColor = "#fca5a5";
+        }
+    }
+</script>
+</body>
+</html>
