@@ -7,18 +7,16 @@
     <persistence-unit name="Harshad" transaction-type="RESOURCE_LOCAL">
 
         <properties>
-            <!-- Render Cloud PostgreSQL Configurations -->
-            <property name="javax.persistence.jdbc.driver" value="org.postgresql.Driver" /> 
-            <property name="javax.persistence.jdbc.url" value="jdbc:postgresql://dpg-d94ruk9kh4rs73fmb8r0-a.oregon-postgres.render.com/student_db1_txh0?ssl=true" /> 
-            <property name="javax.persistence.jdbc.user" value="student_db1_txh0_user" /> 
-            <property name="javax.persistence.jdbc.password" value="zC9QhT9JUoG4u1sj5k6L3uHUFgG1d4KN" /> 
+            <property name="javax.persistence.jdbc.driver" value="org.postgresql.Driver" /> <!-- DB Driver -->
+            <property name="javax.persistence.jdbc.url" value="jdbc:postgresql://localhost:5433/student_db1" /> <!-- DB Name -->
+            <property name="javax.persistence.jdbc.user" value="postgres" /> <!-- DB User -->
+            <property name="javax.persistence.jdbc.password" value="root" /> <!-- DB Password -->
 
-            <!-- Hibernate Settings -->
-            <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/> 
-            <property name="hibernate.hbm2ddl.auto" value="update" /> 
+	    <property name="hibernate.dialect" value="org.hibernate.dialect.PostgreSQLDialect"/> <!-- DB Dialect -->
+            <property name="hibernate.hbm2ddl.auto" value="update" /> <!-- create / create-drop / update -->
             
-            <property name="hibernate.show_sql" value="true" /> 
-            <property name="hibernate.format_sql" value="true" /> 
+            <property name="hibernate.show_sql" value="true" /> <!-- Show SQL in console -->
+            <property name="hibernate.format_sql" value="true" /> <!-- Show SQL formatted -->
         </properties>
 
     </persistence-unit>
